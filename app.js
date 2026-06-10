@@ -26,7 +26,7 @@ const profileLabel = document.querySelector("#profileLabel");
 
 function loadProfile() {
   try {
-    const saved = localStorage.getItem("career-compass-profile");
+    const saved = localStorage.getItem("rolematchstudio-profile");
     return saved ? JSON.parse(saved) : structuredClone(DEFAULT_PROFILE);
   } catch {
     return structuredClone(DEFAULT_PROFILE);
@@ -34,7 +34,7 @@ function loadProfile() {
 }
 
 function saveProfile() {
-  localStorage.setItem("career-compass-profile", JSON.stringify(profile));
+  localStorage.setItem("rolematchstudio-profile", JSON.stringify(profile));
 }
 
 function titleCase(value) {
@@ -222,7 +222,7 @@ document.querySelectorAll("[data-filter]").forEach((button) => {
 document.querySelector("#downloadPlan").addEventListener("click", () => {
   const career = getRecommendations(profile)[0];
   const content = [
-    `Career Compass Plan: ${career.title}`,
+    `RoleMatch Studio Plan: ${career.title}`,
     `Match Score: ${career.score}%`,
     "",
     "Recommended roadmap:",

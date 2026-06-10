@@ -37,5 +37,5 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Career Compass running at http://localhost:${PORT}`);
+  console.log(`RoleMatch Studio running at http://localhost:${PORT}`);
 });
