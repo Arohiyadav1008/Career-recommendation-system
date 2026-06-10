@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Career Compass recommends career paths from your interests, strengths, preferred work style, and learning goals."
+    />
+    <title>Career Compass | Career Recommendation App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="App navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CC</span>
+          <div>
+            <strong>Career Compass</strong>
+            <span>Recommendation Studio</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Sections">
+          <a href="#profile" class="nav-link active">Profile</a>
+          <a href="#recommendations" class="nav-link">Matches</a>
+          <a href="#roadmap" class="nav-link">Roadmap</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p>Built as a deployable resume project with client-side scoring and explainable recommendations.</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" aria-label="Project summary">
+          <div>
+            <p class="eyebrow">AI-inspired guidance, transparent scoring</p>
+            <h1>Find career paths that fit how you think, build, and work.</h1>
+          </div>
+          <div class="score-panel" aria-label="Current recommendation strength">
+            <span>Top Match</span>
+            <strong id="topMatchScore">--%</strong>
+          </div>
+        </section>
+
+        <section class="content-grid" id="profile">
+          <form class="profile-panel" id="careerForm">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2>Your Profile</h2>
+              </div>
+              <button class="ghost-button" type="button" id="resetButton">Reset</button>
+            </div>
+
+            <label class="field">
+              <span>Education stage</span>
+              <select id="education">
+                <option value="student">Student</option>
+                <option value="graduate">Recent graduate</option>
+                <option value="switcher">Career switcher</option>
+                <option value="professional">Working professional</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Preferred work environment</span>
+              <select id="environment">
+                <option value="hybrid">Hybrid and flexible</option>
+                <option value="remote">Remote-first</option>
+                <option value="office">Office and team-based</option>
+                <option value="field">Field or client-facing</option>
+              </select>
+            </label>
+
+            <div class="field">
+              <span>Interests</span>
+              <div class="chip-grid" id="interestChips"></div>
+            </div>
+
+            <div class="field">
+              <span>Strengths</span>
+              <div class="slider-stack" id="skillSliders"></div>
+            </div>
+          </form>
+
+          <section class="insight-panel" aria-labelledby="insightTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Live Insight</p>
+                <h2 id="insightTitle">Skill Shape</h2>
+              </div>
+              <span class="pill" id="profileLabel">Balanced</span>
+            </div>
+
+            <div class="radar-wrap">
+              <svg id="radarChart" viewBox="0 0 360 260" role="img" aria-label="Skill radar chart"></svg>
+            </div>
+
+            <div class="metric-row">
+              <div>
+                <span>Exploration</span>
+                <strong id="explorationMetric">0</strong>
+              </div>
+              <div>
+                <span>Technical</span>
+                <strong id="technicalMetric">0</strong>
+              </div>
+              <div>
+                <span>People</span>
+                <strong id="peopleMetric">0</strong>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="recommendation-band" id="recommendations">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2>Recommended Careers</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Recommendation filter">
+              <button type="button" class="segment active" data-filter="all">All</button>
+              <button type="button" class="segment" data-filter="tech">Tech</button>
+              <button type="button" class="segment" data-filter="business">Business</button>
+              <button type="button" class="segment" data-filter="creative">Creative</button>
+            </div>
+          </div>
+          <div class="recommendation-grid" id="recommendationGrid"></div>
+        </section>
+
+        <section class="roadmap-band" id="roadmap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Step 3</p>
+              <h2>Learning Roadmap</h2>
+            </div>
+            <button class="primary-button" type="button" id="downloadPlan">Download Plan</button>
+          </div>
+          <div class="roadmap" id="roadmapList"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="src/careers.js"></script>
+    <script src="src/recommendation.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
