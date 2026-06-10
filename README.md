@@ -1,6 +1,6 @@
-# Career Compass
+# RoleMatch Studio
 
-Career Compass is a deployable career recommendation website built for a resume portfolio. It matches a user's interests, strengths, education stage, and work preferences to recommended career paths, then explains the result with match scores and a learning roadmap.
+RoleMatch Studio is a deployable career recommendation website built for a resume portfolio. It matches a user's interests, strengths, education stage, and work preferences to recommended career paths, then explains the result with match scores and a learning roadmap.
 
 ## Features
 
